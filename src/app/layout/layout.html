@@ -1,0 +1,78 @@
+<div>
+  @if (isHorizontal) {
+    <!-- Horizontal layout -->
+    <div class="flex flex-col min-h-screen">
+      <p-megaMenu
+        [model]="menuItems"
+        orientation="horizontal"
+        class="border-none rounded-none w-full"
+      >
+        <ng-template pTemplate="start">
+          <nav class="px-6 py-3 flex justify-between items-center w-full">
+            <div class="flex items-center gap-4">
+              <div class="text-lg font-bold">MyApp</div>
+              @if (user$ | async; as user) {
+                <span>Welcome, {{ user.username }}({{ user.role }})</span>
+              } @else {
+                <span>Please log in</span>
+              }
+            </div>
+          </nav>
+        </ng-template>
+
+        <ng-template pTemplate="end">
+          @if (isLoggedIn()) {
+            <p-button
+              label="Logout"
+              icon="pi pi-sign-out"
+              styleClass="p-button-sm p-button-danger"
+              variant="text"
+              severity="danger"
+              (onClick)="logout()"
+            ></p-button>
+          }
+        </ng-template>
+      </p-megaMenu>
+
+      <main class="flex-1 p-6 bg-gray-50">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  } @else {
+    <!-- Vertical layout -->
+    <div class="flex min-h-screen">
+      <p-megaMenu
+        [model]="menuItems"
+        orientation="vertical"
+        class="border-none rounded-none w-64 min-h-screen"
+      >
+        <ng-template pTemplate="start">
+          <div class="px-4 py-3">
+            <div class="text-xl font-bold">MyApp</div>
+            @if (user$ | async; as user) {
+              <div class="mt-1">Welcome, {{ user.username }}</div>
+            } @else {
+              <div class="mt-1">Please log in</div>
+            }
+          </div>
+        </ng-template>
+
+        <ng-template pTemplate="end">
+          @if (isLoggedIn()) {
+            <p-button
+              label="Logout"
+              icon="pi pi-sign-out"
+              variant="text"
+              severity="danger"
+              (onClick)="logout()"
+            ></p-button>
+          }
+        </ng-template>
+      </p-megaMenu>
+
+      <main class="flex-1 p-6 bg-gray-50">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  }
+</div>

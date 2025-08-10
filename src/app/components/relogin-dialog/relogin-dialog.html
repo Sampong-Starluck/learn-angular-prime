@@ -1,0 +1,38 @@
+<div class="p-4">
+  <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+  <p class="mb-4 text-sm text-gray-600">
+    Please log in again to continue working.
+  </p>
+
+  <form (ngSubmit)="onLogin()">
+    <div class="mb-3">
+      <label class="block text-sm font-medium">Username</label>
+      <input
+        [(ngModel)]="username"
+        name="username"
+        class="p-inputtext p-component w-full"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="block text-sm font-medium">Password</label>
+      <input
+        [(ngModel)]="password"
+        name="password"
+        type="password"
+        class="p-inputtext p-component w-full"
+        required
+      />
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <button
+        type="submit"
+        pButton
+        label="Login"
+        class="p-button-sm p-button-primary"
+      ></button>
+    </div>
+  </form>
+</div>

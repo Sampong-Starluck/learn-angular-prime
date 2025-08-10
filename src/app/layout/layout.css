@@ -1,0 +1,18 @@
+/* General MegaMenu styling */
+.p-megamenu {
+  @apply bg-slate-700 text-white;
+}
+
+.p-megamenu .p-menuitem-link {
+  @apply hover:bg-slate-700;
+}
+
+/* Vertical mode: sidebar */
+.p-megamenu.p-megamenu-vertical {
+  @apply w-64 min-h-screen border-none;
+}
+
+/* Horizontal mode: top nav */
+.p-megamenu.p-megamenu-horizontal {
+  @apply w-full border-none;
+}
