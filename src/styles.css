@@ -1,1 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+@plugin "tailwindcss-primeui";
+
+
+/* Menubar custom styles */
+.p-menubar {
+  @apply bg-slate-700 text-white border-none rounded-none;
+}
+
+.p-menubar .p-menuitem-link {
+  @apply hover:bg-slate-700;
+}
+
+/* PanelMenu custom styles */
+.p-panelmenu .p-menuitem-link {
+  @apply hover:bg-slate-200;
+}
